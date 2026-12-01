@@ -71,3 +71,12 @@ describe('brouillons de réponse', () => {
     for (const m of MESSAGES_DEMO) expect(analyserLocal(m, { aujourdHui: JOUR }).categorie, m.id).toBe(attendu[m.id])
   })
 })
+
+describe('livraison pas encore expédiée', () => {
+  it("propose de confirmer la date d'envoi plutôt qu'un lien de suivi", () => {
+    const a = analyserLocal({ de: 'sophie.leroy@example.com', sujet: 'Commande', texte: "Ma commande #1044 n'est toujours pas arrivée, je suis déçue." }, { aujourdHui: JOUR })
+    expect(a.urgence).toBe('haute')
+    expect(a.action).toBe("Confirmer la date d'envoi")
+    expect(a.brouillon).toContain('en cours de préparation')
+  })
+})

@@ -49,6 +49,8 @@ export function proposerReponse(analyse, commande, contexte = {}) {
       if (commande?.expedition === 'expediee' && commande.livraisonPrevue < aujourdHui) {
         corps += " Si le colis n'est pas retrouvé sous 48 h, nous vous renvoyons la commande sans frais."
         action = 'Ouvrir une enquête transporteur'
+      } else if (commande && !commande.suivi) {
+        action = "Confirmer la date d'envoi"
       } else action = commande ? 'Envoyer le lien de suivi' : 'Demander le numéro de commande'
       break
     case 'produit_abime':
